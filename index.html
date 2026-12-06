@@ -151,7 +151,6 @@
   .extra .t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
   .extra .v{font:600 20px/1.15 var(--serif);margin-top:4px}
   @media (min-width:720px){
-    .barra span{display:inline}
     .pegado{display:none}
     .cat-t .nom b{font-size:28px}
     .top img{height:50px}
@@ -166,7 +165,7 @@
     .ficha{grid-template-columns:1.1fr 1fr;gap:44px;align-items:start;padding-top:10px}
     .ficha h1{font-size:44px}
   }
-  @media (min-width:1000px){ .grid{grid-template-columns:repeat(4,1fr)} }
+  @media (min-width:1000px){ .grid{grid-template-columns:repeat(4,1fr)} .barra span{display:inline} }
 </style>
 </head>
 <body>
@@ -193,7 +192,7 @@
       <p id="pie">📍 Showroom en Lincoln · Hacemos envíos</p>
       <div class="badges">
         <span class="badge"><b><span class="pct">10</span>% OFF</b> en efectivo, transferencia o Mercado Pago</span>
-        <span class="badge">Envíos fuera de Lincoln</span>
+        <span class="badge">Envíos a todo el país</span>
         <span class="badge">Cambios dentro de los 7 días</span>
         <span class="badge oculto" id="heroPromo"></span>
       </div>
@@ -245,7 +244,7 @@
       <div class="pago"><div class="t">Débito y crédito</div><div class="v">Precio de lista</div><div class="d">el precio grande de cada prenda</div></div>
     </div>
     <div class="extras">
-      <div class="extra"><div class="t">Envíos</div><div class="v">Hacemos envíos fuera de Lincoln</div></div>
+      <div class="extra"><div class="t">Envíos</div><div class="v">Envíos a todo el país</div></div>
       <div class="extra"><div class="t">Cambios</div><div class="v">Dentro de los 7 días</div></div>
     </div>
   </div>
@@ -257,7 +256,7 @@
     <span id="pieWa"></span>
     <span id="pieIg"></span>
     Lincoln, Buenos Aires
-    <div class="pie">Envíos fuera de Lincoln · Cambios dentro de los 7 días · Precios sujetos a disponibilidad.</div>
+    <div class="pie">Envíos a todo el país · Cambios dentro de los 7 días · Precios sujetos a disponibilidad.</div>
   </div>
 </footer>
 
@@ -294,7 +293,7 @@ function tablaPara(cat) {
 }
 var giro = null;
 function barra() {
-  var items = (D.barra && D.barra.length) ? D.barra : [(D.descuentoPct || 10) + '% OFF en efectivo o transferencia', 'Envíos fuera de Lincoln', 'Cambios dentro de los 7 días'];
+  var items = (D.barra && D.barra.length) ? D.barra : [(D.descuentoPct || 10) + '% OFF en efectivo o transferencia', 'Envíos a todo el país', 'Cambios dentro de los 7 días'];
   $('barraTx').innerHTML = items.map(function (x, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '>' + esc(x) + '</span>'; }).join('');
   $('barra').classList.remove('oculto');
   clearInterval(giro);
@@ -428,7 +427,7 @@ function mostrarPrenda(p, v) {
     '<div class="acciones">' + (wa ? '<a class="btn wa ancho" href="' + esc(wa) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>' : '') +
     (ig ? '<a class="btn ig ancho" href="' + esc(ig) + '" target="_blank" rel="noopener">Ver más en Instagram</a>' : '') +
     '<a class="btn blanco ancho" href="./">Ver todo el catálogo</a></div>' +
-    '<div class="mini-info"><span>🚚 Hacemos envíos fuera de Lincoln</span><span>🔄 Cambios dentro de los 7 días</span></div>' +
+    '<div class="mini-info"><span>🚚 Envíos a todo el país</span><span>🔄 Cambios dentro de los 7 días</span></div>' +
     '<h4>Detalles</h4><ul class="detalles">' + detalles + '</ul></div></div>';
   var combina = (p.combina || []).map(porCodigo).filter(function (x) { return x && x.hayStock && x.codigo !== p.codigo; });
   if (combina.length) html += '<section class="relac"><h2>Completá el look</h2><div class="grid">' + combina.map(tarjeta).join('') + '</div></section>';
