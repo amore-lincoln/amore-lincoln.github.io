@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amore · Lencería y ropa deportiva · Lincoln</title>
+<meta name="description" content="Catálogo de Amore, lencería y ropa deportiva en Lincoln. Precios, talles y stock actualizados. 10% OFF en efectivo, transferencia o Mercado Pago.">
+<meta property="og:title" content="Amore · Lencería y ropa deportiva">
+<meta property="og:description" content="Mirá el catálogo con precios, talles y stock actualizados.">
+<meta property="og:image" content="https://mlobospacheco-afk.github.io/amore-lincoln/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf8f6;--card:#fff;--ink:#141214;--soft:#5f5a5e;--muted:#8d878b;--line:#ece5e3;--blush:#f3e7e4;--blush2:#e8d5d0;--ok:#2f7d5b;--warn:#a86400;--wa:#1f9d55;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+  .top img{height:42px;width:auto;display:block}
+  .nav{display:flex;align-items:center;gap:18px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .nav a{text-decoration:none;color:var(--soft)}
+  .nav a:hover{color:var(--ink)}
+  .nav .pill{background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;letter-spacing:.06em;text-transform:none;font-size:14px}
+  .nav .solo-pc{display:none}
+  .hero{background:linear-gradient(180deg,var(--blush) 0%,var(--bg) 100%);text-align:center;padding:46px 0 34px}
+  .hero .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+  .hero h1{font:600 40px/1.1 var(--serif);margin:12px 0 10px;letter-spacing:.01em}
+  .hero p{color:var(--soft);margin:0 auto;max-width:520px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--soft)}
+  .badge b{color:var(--ink);font-weight:600}
+  .ctas{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15px;letter-spacing:.03em;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+  .btn.negro{background:var(--ink);color:#fff}
+  .btn.blanco{background:#fff;color:var(--ink)}
+  .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn.ig{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+  .btn.ancho{display:flex;width:100%}
+  .titulo{margin:34px 0 4px}
+  .titulo h2{font:600 30px/1.1 var(--serif);margin:0}
+  .filtros{padding:6px 0 4px}
+  .filtros input,.filtros select{width:100%;font:15px var(--sans);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+  .filtros select{background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .fila{display:flex;gap:8px;margin-top:8px}
+  .fila select{flex:1;min-width:0}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 15px;font:14px var(--sans);cursor:pointer}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .limpiar{font-size:13px;margin-top:8px;text-align:right}
+  .link{color:var(--ink);cursor:pointer;text-decoration:underline;background:none;border:0;font:inherit;padding:0}
+  .oculto{display:none!important}
+  .cat h3{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+  .cat h3:after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .prod{background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(20,18,20,.04);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+  .prod:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,18,20,.08)}
+  .foto-box{position:relative;aspect-ratio:4/5;background:var(--blush)}
+  .foto-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .sinfoto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 22px var(--serif);color:var(--blush2)}
+  .ribbon{position:absolute;top:10px;left:10px;background:#fff;color:var(--warn);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+  .prod .tx{padding:11px 12px 14px}
+  .prod .n{font-size:15px;line-height:1.3;font-weight:500}
+  .prod .p{font-weight:600;margin-top:6px;font-size:17px}
+  .prod .c{font-size:13px;color:var(--ok)}
+  .tl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .tl span{border:1px solid var(--line);border-radius:6px;font-size:11px;padding:1px 6px;color:var(--soft)}
+  .vacio{text-align:center;color:var(--muted);padding:50px 10px}
+  .esqueleto{background:linear-gradient(90deg,#f1ebe9 0%,#f8f3f2 50%,#f1ebe9 100%);background-size:200% 100%;animation:brillo 1.4s infinite;border-radius:14px;aspect-ratio:4/6}
+  @keyframes brillo{0%{background-position:100% 0}100%{background-position:-100% 0}}
+  .info{background:#fff;border-top:1px solid var(--line);margin-top:50px;padding:40px 0}
+  .info h2{font:600 28px/1.1 var(--serif);text-align:center;margin:0 0 24px}
+  .pasos{display:grid;grid-template-columns:1fr;gap:12px}
+  .paso{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;background:var(--bg)}
+  .paso .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px var(--serif)}
+  .paso b{display:block;font-weight:500}
+  .paso span{color:var(--soft);font-size:14px}
+  .pagos{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  .pago{border-radius:14px;padding:18px;background:var(--blush)}
+  .pago .t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+  .pago .v{font:600 22px var(--serif);margin-top:4px}
+  .pago .d{font-size:14px;color:var(--soft)}
+  footer{background:var(--ink);color:#d9d3d6;padding:34px 0 90px;text-align:center;font-size:14px}
+  footer img{height:46px;filter:invert(1);opacity:.95;margin-bottom:14px}
+  footer a{color:#fff}
+  footer .pie{margin-top:14px;color:#9a9396;font-size:12px}
+  .wa-flot{position:fixed;right:16px;bottom:16px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none}
+  .wa-flot svg{width:30px;height:30px;fill:#fff}
+  .miga{font-size:13px;color:var(--muted);padding:16px 0 4px}
+  .miga a{color:var(--soft);text-decoration:none}
+  .ficha{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:10px}
+  .ficha .foto-box{border-radius:18px;overflow:hidden}
+  .ficha .cat-n{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+  .ficha h1{font:600 36px/1.1 var(--serif);margin:6px 0 8px}
+  .sel{font-size:16px;color:var(--soft)} .sel b{color:var(--ink);font-weight:500}
+  .precios{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:18px 0}
+  .lista{font-size:32px;font-weight:600;line-height:1}
+  .lista small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:6px}
+  .contado{margin-top:12px;font-size:19px;color:var(--ok);font-weight:600}
+  .contado small{font-weight:400;font-size:14px}
+  .tag{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;font-weight:500;margin-top:14px}
+  .tag.si{background:#e2f2ea;color:var(--ok)} .tag.pocas{background:#fcefd9;color:var(--warn)} .tag.no{background:#eee;color:#777}
+  .ficha h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:20px 0 10px}
+  .vars{display:flex;flex-wrap:wrap;gap:8px}
+  .var{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-size:14px;text-decoration:none;color:var(--ink)}
+  .var.no{color:#9d979a;text-decoration:line-through;background:#faf9f9}
+  .var.actual{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .ficha .acciones{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  @media (min-width:720px){
+    .top img{height:50px}
+    .nav .solo-pc{display:inline}
+    .hero{padding:70px 0 50px}
+    .hero h1{font-size:54px}
+    .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+    .filtros{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    .filtros input,.limpiar{grid-column:1 / -1}
+    .pasos{grid-template-columns:repeat(3,1fr)}
+    .pagos{grid-template-columns:1fr 1fr}
+    .ficha{grid-template-columns:1.1fr 1fr;gap:44px;align-items:start;padding-top:10px}
+    .ficha h1{font-size:44px}
+  }
+  @media (min-width:1000px){ .grid{grid-template-columns:repeat(4,1fr)} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="./" aria-label="Inicio"><img src="logo.png" alt="Amore · Lencería y ropa deportiva"></a>
+    <nav class="nav">
+      <a class="solo-pc" href="./#prendas">Catálogo</a>
+      <a class="solo-pc" href="#comprar">Cómo comprar</a>
+      <a class="solo-pc oculto" id="navIg" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a class="pill oculto" id="navWa" href="#" target="_blank" rel="noopener">Escribinos</a>
+    </nav>
+  </div>
+</header>
+
+<div id="vistaCatalogo">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Lencería y ropa deportiva</div>
+      <h1>Nuestro catálogo</h1>
+      <p id="pie">📍 Showroom en Lincoln · Hacemos envíos</p>
+      <div class="badges">
+        <span class="badge"><b><span class="pct">10</span>% OFF</b> en efectivo, transferencia o Mercado Pago</span>
+        <span class="badge">Talles y stock actualizados</span>
+      </div>
+      <div class="ctas">
+        <a class="btn negro" href="#prendas">Ver prendas</a>
+        <a class="btn blanco oculto" id="heroWa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="prendas">
+    <div class="titulo"><h2>Prendas</h2></div>
+    <div class="filtros oculto" id="filtros">
+      <input id="fBuscar" type="search" placeholder="Buscar prenda…" aria-label="Buscar prenda">
+      <div>
+        <div class="chips" id="fCat"></div>
+        <div class="chips" id="fTalle"></div>
+      </div>
+      <div class="fila">
+        <select id="fColor" aria-label="Color"></select>
+        <select id="fOrden" aria-label="Ordenar">
+          <option value="">Ordenar: A-Z</option>
+          <option value="menor">Menor precio</option>
+          <option value="mayor">Mayor precio</option>
+        </select>
+      </div>
+      <div class="limpiar"><button class="link oculto" id="fLimpiar" type="button">Limpiar filtros</button></div>
+    </div>
+    <div class="vacio oculto" id="fVacio">No hay prendas con esos filtros.<br><button class="link" type="button" id="fVerTodo">Ver todo</button></div>
+    <div id="lista">
+      <div class="grid" style="margin-top:24px"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
+    </div>
+  </main>
+</div>
+
+<main class="wrap oculto" id="vistaPrenda"></main>
+
+<section class="info" id="comprar">
+  <div class="wrap">
+    <h2>Cómo comprar</h2>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><div><b>Elegí tu prenda</b><span>Mirá talles, colores y precios en el catálogo.</span></div></div>
+      <div class="paso"><div class="num">2</div><div><b>Escribinos por WhatsApp</b><span>Te confirmamos disponibilidad y coordinamos.</span></div></div>
+      <div class="paso"><div class="num">3</div><div><b>Retirá o recibila</b><span>En el showroom de Lincoln o con envío.</span></div></div>
+    </div>
+    <div class="pagos">
+      <div class="pago"><div class="t">Efectivo · Transferencia · Mercado Pago</div><div class="v"><span class="pct">10</span>% OFF</div><div class="d">sobre el precio de lista</div></div>
+      <div class="pago"><div class="t">Débito y crédito</div><div class="v">Precio de lista</div><div class="d">el precio grande de cada prenda</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="Amore"><br>
+    <span id="pieWa"></span>
+    <span id="pieIg"></span>
+    Lincoln, Buenos Aires
+    <div class="pie">Precios sujetos a disponibilidad.</div>
+  </div>
+</footer>
+
+<a class="wa-flot oculto" id="waFlot" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.3-3.8-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+/* Datos: salen de la planilla de Amore a través del Apps Script (puente JSON). */
+var API = 'https://script.google.com/macros/s/AKfycbwZVchLVscVvXS_rclMjz6KffwkMCQBvp89ffYlv2JSqm3wOihd6OGe1W-7Knb-bnsr/exec?formato=json';
+var GUARDADO = 'amore_catalogo_v1';
+var D = null;
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function rank(t) { var o = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL']; var i = o.indexOf(String(t).toUpperCase()); if (i >= 0) return i; var n = parseFloat(t); return isNaN(n) ? 500 : 100 + n; }
+function linkWa(texto) {
+  var n = String(D.whatsapp || '').replace(/\D/g, '').replace(/^0/, '');
+  if (!n) return '';
+  if (n.indexOf('54') !== 0) n = '549' + n;
+  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(texto);
+}
+function skuPedido() { var m = location.search.match(/[?&]sku=([^&]+)/); return m ? decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9-]/g, '') : ''; }
+
+function cargar() {
+  try { var g = localStorage.getItem(GUARDADO); if (g) { D = JSON.parse(g); mostrar(); } } catch (e) {}
+  fetch(API + '&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    D = d;
+    try { localStorage.setItem(GUARDADO, JSON.stringify(d)); } catch (e) {}
+    mostrar();
+  }).catch(function () {
+    if (!D) $('lista').innerHTML = '<div class="vacio">No pudimos cargar el catálogo. Revisá tu conexión y volvé a intentar.</div>';
+  });
+}
+
+function mostrar() {
+  var pct = D.descuentoPct || 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.pct'), function (e) { e.textContent = pct; });
+  if (D.pie) $('pie').textContent = D.pie;
+  var wa = linkWa('¡Hola! Quería hacer una consulta.');
+  [['navWa', wa], ['heroWa', wa], ['waFlot', wa]].forEach(function (x) { var e = $(x[0]); if (x[1]) { e.href = x[1]; e.classList.remove('oculto'); } });
+  if (D.instagram) {
+    var ig = 'https://instagram.com/' + encodeURIComponent(D.instagram);
+    $('navIg').href = ig; $('navIg').classList.remove('oculto');
+    $('pieIg').innerHTML = 'Instagram <a href="' + esc(ig) + '" target="_blank" rel="noopener">@' + esc(D.instagram) + '</a><br>';
+  }
+  if (D.whatsappTxt && wa) $('pieWa').innerHTML = 'WhatsApp <a href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(D.whatsappTxt) + '</a><br>';
+
+  var sku = skuPedido();
+  if (sku) {
+    var v = null, p = null;
+    D.productos.forEach(function (pr) { pr.variantes.forEach(function (x) { if (x.sku === sku) { v = x; p = pr; } }); });
+    if (p) { mostrarPrenda(p, v); return; }
+  }
+  $('vistaPrenda').classList.add('oculto');
+  $('vistaCatalogo').classList.remove('oculto');
+  document.title = (D.negocio || 'Amore') + ' · Lencería y ropa deportiva · Lincoln';
+  mostrarCatalogo(sku ? 'Esa prenda ya no está disponible. Mirá lo que tenemos ahora 👇' : '');
+}
+
+function mostrarCatalogo(aviso) {
+  var conStock = D.productos.filter(function (p) { return p.hayStock; }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
+  if (!conStock.length) { $('filtros').classList.add('oculto'); $('lista').innerHTML = '<div class="vacio">Estamos renovando el catálogo. ¡Volvé pronto!</div>'; return; }
+  var cats = [], talles = {}, colores = {};
+  conStock.forEach(function (p) {
+    if (cats.indexOf(p.categoria) < 0) cats.push(p.categoria);
+    p.talles.forEach(function (t) { talles[t] = 1; });
+    p.colores.forEach(function (c) { colores[c] = 1; });
+  });
+  cats.sort(function (a, b) { return a.localeCompare(b); });
+  var ts = Object.keys(talles).sort(function (a, b) { return rank(a) - rank(b) || a.localeCompare(b); });
+  var cs = Object.keys(colores).sort(function (a, b) { return a.localeCompare(b); });
+  var catSel = chip('fCat'), talleSel = chip('fTalle'), colorSel = $('fColor').value;
+  $('fCat').innerHTML = cats.length > 1 ? ['<button class="chip" data-v="">Todo</button>'].concat(cats.map(function (c) { return '<button class="chip" data-v="' + esc(c) + '">' + esc(c) + '</button>'; })).join('') : '';
+  $('fTalle').innerHTML = ts.length ? ['<button class="chip" data-v="">Todos los talles</button>'].concat(ts.map(function (t) { return '<button class="chip" data-v="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
+  marcar('fCat', cats.indexOf(catSel) >= 0 ? catSel : '');
+  marcar('fTalle', ts.indexOf(talleSel) >= 0 ? talleSel : '');
+  $('fColor').innerHTML = '<option value="">Todos los colores</option>' + cs.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+  $('fColor').value = cs.indexOf(colorSel) >= 0 ? colorSel : '';
+  $('fColor').classList.toggle('oculto', !cs.length);
+  $('filtros').classList.remove('oculto');
+
+  var html = aviso ? '<div class="paso" style="margin-top:20px;justify-content:center;text-align:center">' + esc(aviso) + '</div>' : '';
+  cats.forEach(function (c) {
+    html += '<section class="cat" data-cat="' + esc(c) + '"><h3>' + esc(c) + '</h3><div class="grid">' +
+      conStock.filter(function (p) { return p.categoria === c; }).map(tarjeta).join('') + '</div></section>';
+  });
+  $('lista').innerHTML = html;
+  ordenar();
+  filtrar();
+}
+
+function tarjeta(p) {
+  var primera = p.variantes.filter(function (v) { return v.disp !== 'no'; })[0];
+  return '<a class="prod" href="?sku=' + encodeURIComponent(primera ? primera.sku : '') + '" data-n="' + esc(p.nombre) + '" data-precio="' + esc(p.precioNum) + '" data-talles="|' + esc(p.talles.join('|')) + '|" data-colores="|' + esc(p.colores.join('|')) + '|">' +
+    '<div class="foto-box">' + (p.foto ? '<img src="' + esc(p.foto) + '" loading="lazy" alt="' + esc(p.nombre) + '">' : '<div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div>') +
+    (p.pocas ? '<span class="ribbon">Últimas unidades</span>' : '') + '</div>' +
+    '<div class="tx"><div class="n">' + esc(p.nombre) + '</div><div class="p">' + esc(p.lista) + '</div>' +
+    (p.hayDescuento ? '<div class="c">' + esc(p.contado) + ' contado</div>' : '') +
+    (p.talles.length ? '<div class="tl">' + p.talles.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+    '</div></a>';
+}
+
+function mostrarPrenda(p, v) {
+  $('vistaCatalogo').classList.add('oculto');
+  var cont = $('vistaPrenda');
+  cont.classList.remove('oculto');
+  document.title = p.nombre + ' · ' + (D.negocio || 'Amore');
+  var unico = function (x) { return x === 'Único'; };
+  var sel = (unico(v.talle) ? '' : 'Talle <b>' + esc(v.talle) + '</b>') + (!unico(v.talle) && !unico(v.color) ? ' · ' : '') + (unico(v.color) ? '' : 'Color <b>' + esc(v.color) + '</b>');
+  var tag = v.disp === 'si' ? '<span class="tag si">Disponible</span>' : v.disp === 'pocas' ? '<span class="tag pocas">¡Últimas unidades!</span>' : '<span class="tag no">Sin stock en este talle y color</span>';
+  var vars = p.variantes.slice().sort(function (a, b) { return rank(a.talle) - rank(b.talle) || a.color.localeCompare(b.color); }).map(function (x) {
+    var txt = esc(x.talle) + (unico(x.color) ? '' : ' · ' + esc(x.color));
+    if (x.disp === 'no') return '<span class="var no">' + txt + '</span>';
+    return '<a class="var' + (x.sku === v.sku ? ' actual' : '') + '" href="?sku=' + encodeURIComponent(x.sku) + '">' + txt + (x.disp === 'pocas' ? ' · últimas' : '') + '</a>';
+  }).join('');
+  var wa = linkWa('¡Hola! Vi en el catálogo la prenda "' + p.nombre + '" (talle ' + v.talle + ', color ' + v.color + ', cód. ' + v.sku + ') y quería consultar.');
+  var ig = D.instagram ? 'https://instagram.com/' + encodeURIComponent(D.instagram) : '';
+  cont.innerHTML =
+    '<div class="miga"><a href="./">Catálogo</a> › <a href="./#prendas">' + esc(p.categoria) + '</a> › ' + esc(p.nombre) + '</div>' +
+    '<div class="ficha"><div class="foto-box">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '">' : '<div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div>') + '</div>' +
+    '<div><div class="cat-n">' + esc(p.categoria) + '</div><h1>' + esc(p.nombre) + '</h1><div class="sel">' + sel + '</div>' +
+    '<div class="precios"><div class="lista">' + esc(p.lista) + '<small>con tarjeta de débito o crédito</small></div>' +
+    (p.hayDescuento ? '<div class="contado">' + esc(p.contado) + ' <small>en efectivo, transferencia o Mercado Pago (' + esc(D.descuentoPct) + '% OFF)</small></div>' : '') + tag + '</div>' +
+    (p.variantes.length > 1 ? '<h4>Talles y colores</h4><div class="vars">' + vars + '</div>' : '') +
+    '<div class="acciones">' + (wa ? '<a class="btn wa ancho" href="' + esc(wa) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>' : '') +
+    (ig ? '<a class="btn ig ancho" href="' + esc(ig) + '" target="_blank" rel="noopener">Ver más en Instagram</a>' : '') +
+    '<a class="btn blanco ancho" href="./">Ver todo el catálogo</a></div></div></div>';
+  if (wa) $('waFlot').href = wa;
+}
+
+function chip(id) { var b = document.querySelector('#' + id + ' .chip.on'); return b ? b.getAttribute('data-v') : ''; }
+function marcar(id, valor) {
+  Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' .chip'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === valor); });
+}
+function filtrar() {
+  var q = norm($('fBuscar').value), cat = chip('fCat'), talle = chip('fTalle'), color = $('fColor').value, total = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('section.cat'), function (sec) {
+    var vis = 0, okCat = !cat || sec.getAttribute('data-cat') === cat;
+    Array.prototype.forEach.call(sec.querySelectorAll('.prod'), function (p) {
+      var ok = okCat && (!q || norm(p.getAttribute('data-n')).indexOf(q) >= 0) &&
+        (!talle || p.getAttribute('data-talles').indexOf('|' + talle + '|') >= 0) &&
+        (!color || p.getAttribute('data-colores').indexOf('|' + color + '|') >= 0);
+      p.classList.toggle('oculto', !ok); if (ok) vis++;
+    });
+    sec.classList.toggle('oculto', vis === 0); total += vis;
+  });
+  $('fVacio').classList.toggle('oculto', total > 0);
+  $('fLimpiar').classList.toggle('oculto', !(q || cat || talle || color));
+}
+function ordenar() {
+  var modo = $('fOrden').value;
+  Array.prototype.forEach.call(document.querySelectorAll('section.cat .grid'), function (g) {
+    var items = Array.prototype.slice.call(g.querySelectorAll('.prod'));
+    items.sort(function (a, b) {
+      var pa = Number(a.getAttribute('data-precio')), pb = Number(b.getAttribute('data-precio'));
+      if (modo === 'menor') return pa - pb;
+      if (modo === 'mayor') return pb - pa;
+      return a.getAttribute('data-n').localeCompare(b.getAttribute('data-n'));
+    });
+    items.forEach(function (i) { g.appendChild(i); });
+  });
+}
+function limpiar() { $('fBuscar').value = ''; $('fColor').value = ''; marcar('fCat', ''); marcar('fTalle', ''); filtrar(); }
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.chips .chip');
+  if (b) { marcar(b.parentNode.id, b.getAttribute('data-v')); filtrar(); }
+});
+$('fBuscar').addEventListener('input', filtrar);
+$('fColor').addEventListener('change', filtrar);
+$('fOrden').addEventListener('change', ordenar);
+$('fLimpiar').addEventListener('click', limpiar);
+$('fVerTodo').addEventListener('click', limpiar);
+cargar();
+</script>
+</body>
+</html>
