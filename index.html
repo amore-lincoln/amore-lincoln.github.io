@@ -114,7 +114,46 @@
   .var.no{color:#9d979a;text-decoration:line-through;background:#faf9f9}
   .var.actual{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
   .ficha .acciones{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .barra{background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+  .barra .wrap{display:flex;justify-content:center;gap:26px;padding:9px 18px;min-height:35px;align-items:center}
+  .barra span{display:none}
+  .barra span.on{display:inline}
+  .cats-t{display:grid;gap:10px;margin-top:18px}
+  .cat-t{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--blush);text-decoration:none;color:#fff;cursor:pointer;border:0;padding:0;font:inherit}
+  .cat-t img{width:100%;height:100%;object-fit:cover;display:block}
+  .cat-t .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,20,0) 45%,rgba(20,18,20,.62) 100%)}
+  .cat-t .nom{position:absolute;left:12px;right:12px;bottom:12px;text-align:left}
+  .cat-t .nom b{display:block;font:600 22px/1.05 var(--serif)}
+  .cat-t .nom small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+  .chip.col i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(20,18,20,.18);vertical-align:-2px;margin-right:7px}
+  .chip.col.on i{border-color:#fff}
+  .ribbons{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+  .ribbons .ribbon{position:static}
+  .ribbon.et{background:var(--ink);color:#fff}
+  .et-tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+  .promo{background:var(--blush);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px}
+  .desc{color:var(--soft);margin:14px 0 0}
+  .nota{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px dashed var(--blush2);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft);margin-top:12px}
+  details.tabla{margin-top:10px}
+  details.tabla summary{cursor:pointer;font-size:14px;text-decoration:underline;list-style:none}
+  details.tabla summary::-webkit-details-marker{display:none}
+  details.tabla table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+  details.tabla td{border-bottom:1px solid var(--line);padding:8px 12px}
+  details.tabla td:first-child{font-weight:600;width:70px}
+  .detalles{list-style:none;padding:0;margin:0;font-size:14px;color:var(--soft)}
+  .detalles li{padding:7px 0;border-bottom:1px solid var(--line)}
+  .detalles b{color:var(--ink);font-weight:500}
+  .mini-info{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft);margin-top:16px}
+  .relac h2{font:600 26px/1.1 var(--serif);margin:34px 0 14px}
+  .pegado{position:fixed;left:0;right:0;bottom:0;z-index:19;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .extra{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+  .extra .t{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+  .extra .v{font:600 20px/1.15 var(--serif);margin-top:4px}
   @media (min-width:720px){
+    .barra span{display:inline}
+    .pegado{display:none}
+    .cat-t .nom b{font-size:28px}
     .top img{height:50px}
     .nav .solo-pc{display:inline}
     .hero{padding:70px 0 50px}
@@ -131,6 +170,8 @@
 </style>
 </head>
 <body>
+
+<div class="barra oculto" id="barra"><div class="wrap" id="barraTx"></div></div>
 
 <header class="top">
   <div class="wrap">
@@ -152,7 +193,9 @@
       <p id="pie">📍 Showroom en Lincoln · Hacemos envíos</p>
       <div class="badges">
         <span class="badge"><b><span class="pct">10</span>% OFF</b> en efectivo, transferencia o Mercado Pago</span>
-        <span class="badge">Talles y stock actualizados</span>
+        <span class="badge">Envíos fuera de Lincoln</span>
+        <span class="badge">Cambios dentro de los 7 días</span>
+        <span class="badge oculto" id="heroPromo"></span>
       </div>
       <div class="ctas">
         <a class="btn negro" href="#prendas">Ver prendas</a>
@@ -162,15 +205,16 @@
   </section>
 
   <main class="wrap" id="prendas">
+    <div class="cats-t oculto" id="catsT"></div>
     <div class="titulo"><h2>Prendas</h2></div>
     <div class="filtros oculto" id="filtros">
       <input id="fBuscar" type="search" placeholder="Buscar prenda…" aria-label="Buscar prenda">
       <div>
         <div class="chips" id="fCat"></div>
         <div class="chips" id="fTalle"></div>
+        <div class="chips" id="fColor"></div>
       </div>
       <div class="fila">
-        <select id="fColor" aria-label="Color"></select>
         <select id="fOrden" aria-label="Ordenar">
           <option value="">Ordenar: A-Z</option>
           <option value="menor">Menor precio</option>
@@ -194,11 +238,15 @@
     <div class="pasos">
       <div class="paso"><div class="num">1</div><div><b>Elegí tu prenda</b><span>Mirá talles, colores y precios en el catálogo.</span></div></div>
       <div class="paso"><div class="num">2</div><div><b>Escribinos por WhatsApp</b><span>Te confirmamos disponibilidad y coordinamos.</span></div></div>
-      <div class="paso"><div class="num">3</div><div><b>Retirá o recibila</b><span>En el showroom de Lincoln o con envío.</span></div></div>
+      <div class="paso"><div class="num">3</div><div><b>Retirá o recibila</b><span>En el showroom de Lincoln o con envío a tu localidad.</span></div></div>
     </div>
     <div class="pagos">
       <div class="pago"><div class="t">Efectivo · Transferencia · Mercado Pago</div><div class="v"><span class="pct">10</span>% OFF</div><div class="d">sobre el precio de lista</div></div>
       <div class="pago"><div class="t">Débito y crédito</div><div class="v">Precio de lista</div><div class="d">el precio grande de cada prenda</div></div>
+    </div>
+    <div class="extras">
+      <div class="extra"><div class="t">Envíos</div><div class="v">Hacemos envíos fuera de Lincoln</div></div>
+      <div class="extra"><div class="t">Cambios</div><div class="v">Dentro de los 7 días</div></div>
     </div>
   </div>
 </section>
@@ -209,7 +257,7 @@
     <span id="pieWa"></span>
     <span id="pieIg"></span>
     Lincoln, Buenos Aires
-    <div class="pie">Precios sujetos a disponibilidad.</div>
+    <div class="pie">Envíos fuera de Lincoln · Cambios dentro de los 7 días · Precios sujetos a disponibilidad.</div>
   </div>
 </footer>
 
@@ -218,7 +266,7 @@
 <script>
 /* Datos: salen de la planilla de Amore a través del Apps Script (puente JSON). */
 var API = 'https://script.google.com/macros/s/AKfycbwZVchLVscVvXS_rclMjz6KffwkMCQBvp89ffYlv2JSqm3wOihd6OGe1W-7Knb-bnsr/exec?formato=json';
-var GUARDADO = 'amore_catalogo_v1';
+var GUARDADO = 'amore_catalogo_v2';
 var D = null;
 
 function $(id) { return document.getElementById(id); }
@@ -230,6 +278,31 @@ function linkWa(texto) {
   if (!n) return '';
   if (n.indexOf('54') !== 0) n = '549' + n;
   return 'https://wa.me/' + n + '?text=' + encodeURIComponent(texto);
+}
+var COLORES = { negro: '#141214', blanco: '#ffffff', crudo: '#f3ecdf', crema: '#f4ead7', beige: '#e6d5bf', nude: '#e3c4ad', piel: '#e8c3a8', camel: '#c19a6b', marron: '#6b4a35', chocolate: '#4e3427', gris: '#9b989a', melange: '#b9b6b8', plata: '#c9cbd0', plateado: '#c9cbd0', dorado: '#d4af61', rojo: '#c62828', bordo: '#6d1a2a', vino: '#6d1a2a', rosa: '#f2a7bb', rosado: '#f2a7bb', fucsia: '#d81b7a', coral: '#f37f6b', salmon: '#f4a38c', lila: '#b79ad8', violeta: '#7b4fa0', morado: '#7b4fa0', azul: '#1f4fa3', marino: '#1d2a4d', francia: '#2346b8', celeste: '#8ec5ea', turquesa: '#33b5b0', aqua: '#7fd1c1', verde: '#2f7d4f', militar: '#5b6b3a', oliva: '#6f7340', menta: '#a8dcc5', agua: '#7fd1c1', amarillo: '#f2d14b', mostaza: '#d2a12a', naranja: '#f08a3c' };
+function tono(c) {
+  var n = norm(c), ks = Object.keys(COLORES);
+  for (var i = 0; i < ks.length; i++) if (n.indexOf(ks[i]) >= 0 && ks[i] !== 'azul' && ks[i] !== 'verde' && ks[i] !== 'gris') return COLORES[ks[i]];
+  for (var j = 0; j < ks.length; j++) if (n.indexOf(ks[j]) >= 0) return COLORES[ks[j]];
+  return 'conic-gradient(#f2a7bb,#8ec5ea,#f2d14b,#a8dcc5,#f2a7bb)';
+}
+function porCodigo(c) { for (var i = 0; i < D.productos.length; i++) if (D.productos[i].codigo === c) return D.productos[i]; return null; }
+function tablaPara(cat) {
+  var t = D.tablas || {}, ks = Object.keys(t), n = norm(cat);
+  for (var i = 0; i < ks.length; i++) if (norm(ks[i]) === n) return t[ks[i]];
+  return t.General || null;
+}
+var giro = null;
+function barra() {
+  var items = (D.barra && D.barra.length) ? D.barra : [(D.descuentoPct || 10) + '% OFF en efectivo o transferencia', 'Envíos fuera de Lincoln', 'Cambios dentro de los 7 días'];
+  $('barraTx').innerHTML = items.map(function (x, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '>' + esc(x) + '</span>'; }).join('');
+  $('barra').classList.remove('oculto');
+  clearInterval(giro);
+  if (items.length > 1) giro = setInterval(function () {
+    var sp = document.querySelectorAll('#barraTx span'), k = 0;
+    for (var i = 0; i < sp.length; i++) if (sp[i].classList.contains('on')) k = i;
+    sp[k].classList.remove('on'); sp[(k + 1) % sp.length].classList.add('on');
+  }, 3500);
 }
 function skuPedido() { var m = location.search.match(/[?&]sku=([^&]+)/); return m ? decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9-]/g, '') : ''; }
 
@@ -248,6 +321,9 @@ function mostrar() {
   var pct = D.descuentoPct || 0;
   Array.prototype.forEach.call(document.querySelectorAll('.pct'), function (e) { e.textContent = pct; });
   if (D.pie) $('pie').textContent = D.pie;
+  barra();
+  if (D.promo) { $('heroPromo').textContent = '🎁 ' + D.promo; $('heroPromo').classList.remove('oculto'); }
+  document.body.style.paddingBottom = '';
   var wa = linkWa('¡Hola! Quería hacer una consulta.');
   [['navWa', wa], ['heroWa', wa], ['waFlot', wa]].forEach(function (x) { var e = $(x[0]); if (x[1]) { e.href = x[1]; e.classList.remove('oculto'); } });
   if (D.instagram) {
@@ -281,14 +357,23 @@ function mostrarCatalogo(aviso) {
   cats.sort(function (a, b) { return a.localeCompare(b); });
   var ts = Object.keys(talles).sort(function (a, b) { return rank(a) - rank(b) || a.localeCompare(b); });
   var cs = Object.keys(colores).sort(function (a, b) { return a.localeCompare(b); });
-  var catSel = chip('fCat'), talleSel = chip('fTalle'), colorSel = $('fColor').value;
+  var catSel = chip('fCat'), talleSel = chip('fTalle'), colorSel = chip('fColor');
   $('fCat').innerHTML = cats.length > 1 ? ['<button class="chip" data-v="">Todo</button>'].concat(cats.map(function (c) { return '<button class="chip" data-v="' + esc(c) + '">' + esc(c) + '</button>'; })).join('') : '';
   $('fTalle').innerHTML = ts.length ? ['<button class="chip" data-v="">Todos los talles</button>'].concat(ts.map(function (t) { return '<button class="chip" data-v="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
   marcar('fCat', cats.indexOf(catSel) >= 0 ? catSel : '');
   marcar('fTalle', ts.indexOf(talleSel) >= 0 ? talleSel : '');
-  $('fColor').innerHTML = '<option value="">Todos los colores</option>' + cs.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-  $('fColor').value = cs.indexOf(colorSel) >= 0 ? colorSel : '';
-  $('fColor').classList.toggle('oculto', !cs.length);
+  $('fColor').innerHTML = cs.length ? ['<button class="chip" data-v="">Todos los colores</button>'].concat(cs.map(function (c) { return '<button class="chip col" data-v="' + esc(c) + '"><i style="background:' + tono(c) + '"></i>' + esc(c) + '</button>'; })).join('') : '';
+  marcar('fColor', cs.indexOf(colorSel) >= 0 ? colorSel : '');
+  if (cats.length > 1) {
+    $('catsT').style.gridTemplateColumns = 'repeat(' + Math.min(cats.length, 4) + ',1fr)';
+    $('catsT').innerHTML = cats.map(function (c) {
+      var ps = conStock.filter(function (p) { return p.categoria === c; });
+      var conFoto = ps.filter(function (p) { return p.foto; })[0];
+      return '<button class="cat-t" type="button" data-cat="' + esc(c) + '">' + (conFoto ? '<img src="' + esc(conFoto.foto) + '" alt="" loading="lazy">' : '') +
+        '<span class="velo"></span><span class="nom"><b>' + esc(c) + '</b><small>' + ps.length + (ps.length === 1 ? ' prenda' : ' prendas') + '</small></span></button>';
+    }).join('');
+    $('catsT').classList.remove('oculto');
+  } else $('catsT').classList.add('oculto');
   $('filtros').classList.remove('oculto');
 
   var html = aviso ? '<div class="paso" style="margin-top:20px;justify-content:center;text-align:center">' + esc(aviso) + '</div>' : '';
@@ -305,7 +390,7 @@ function tarjeta(p) {
   var primera = p.variantes.filter(function (v) { return v.disp !== 'no'; })[0];
   return '<a class="prod" href="?sku=' + encodeURIComponent(primera ? primera.sku : '') + '" data-n="' + esc(p.nombre) + '" data-precio="' + esc(p.precioNum) + '" data-talles="|' + esc(p.talles.join('|')) + '|" data-colores="|' + esc(p.colores.join('|')) + '|">' +
     '<div class="foto-box">' + (p.foto ? '<img src="' + esc(p.foto) + '" loading="lazy" alt="' + esc(p.nombre) + '">' : '<div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div>') +
-    (p.pocas ? '<span class="ribbon">Últimas unidades</span>' : '') + '</div>' +
+    ((p.etiqueta || p.pocas) ? '<div class="ribbons">' + (p.etiqueta ? '<span class="ribbon et">' + esc(p.etiqueta) + '</span>' : '') + (p.pocas ? '<span class="ribbon">Últimas unidades</span>' : '') + '</div>' : '') + '</div>' +
     '<div class="tx"><div class="n">' + esc(p.nombre) + '</div><div class="p">' + esc(p.lista) + '</div>' +
     (p.hayDescuento ? '<div class="c">' + esc(p.contado) + ' contado</div>' : '') +
     (p.talles.length ? '<div class="tl">' + p.talles.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
@@ -327,17 +412,34 @@ function mostrarPrenda(p, v) {
   }).join('');
   var wa = linkWa('¡Hola! Vi en el catálogo la prenda "' + p.nombre + '" (talle ' + v.talle + ', color ' + v.color + ', cód. ' + v.sku + ') y quería consultar.');
   var ig = D.instagram ? 'https://instagram.com/' + encodeURIComponent(D.instagram) : '';
-  cont.innerHTML =
+  var tabla = tablaPara(p.categoria);
+  var detalles = (p.tela ? '<li><b>Tela:</b> ' + esc(p.tela) + '</li>' : '') + '<li><b>Código:</b> ' + esc(v.sku) + '</li>';
+  var html =
     '<div class="miga"><a href="./">Catálogo</a> › <a href="./#prendas">' + esc(p.categoria) + '</a> › ' + esc(p.nombre) + '</div>' +
     '<div class="ficha"><div class="foto-box">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '">' : '<div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div>') + '</div>' +
-    '<div><div class="cat-n">' + esc(p.categoria) + '</div><h1>' + esc(p.nombre) + '</h1><div class="sel">' + sel + '</div>' +
+    '<div><div class="cat-n">' + esc(p.categoria) + (p.etiqueta ? '<span class="et-tag">' + esc(p.etiqueta) + '</span>' : '') + '</div><h1>' + esc(p.nombre) + '</h1><div class="sel">' + sel + '</div>' +
+    (p.descripcion ? '<p class="desc">' + esc(p.descripcion) + '</p>' : '') +
     '<div class="precios"><div class="lista">' + esc(p.lista) + '<small>con tarjeta de débito o crédito</small></div>' +
-    (p.hayDescuento ? '<div class="contado">' + esc(p.contado) + ' <small>en efectivo, transferencia o Mercado Pago (' + esc(D.descuentoPct) + '% OFF)</small></div>' : '') + tag + '</div>' +
+    (p.hayDescuento ? '<div class="contado">' + esc(p.contado) + ' <small>en efectivo, transferencia o Mercado Pago (' + esc(D.descuentoPct) + '% OFF)</small></div>' : '') + tag +
+    (D.promo ? '<div class="promo">🎁 ' + esc(D.promo) + '</div>' : '') + '</div>' +
     (p.variantes.length > 1 ? '<h4>Talles y colores</h4><div class="vars">' + vars + '</div>' : '') +
+    (p.notaTalle ? '<div class="nota"><span>📏</span><span>' + esc(p.notaTalle) + '</span></div>' : '') +
+    (tabla ? '<details class="tabla"><summary>Ver tabla de talles</summary><table>' + tabla.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</table></details>' : '') +
     '<div class="acciones">' + (wa ? '<a class="btn wa ancho" href="' + esc(wa) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a>' : '') +
     (ig ? '<a class="btn ig ancho" href="' + esc(ig) + '" target="_blank" rel="noopener">Ver más en Instagram</a>' : '') +
-    '<a class="btn blanco ancho" href="./">Ver todo el catálogo</a></div></div></div>';
-  if (wa) $('waFlot').href = wa;
+    '<a class="btn blanco ancho" href="./">Ver todo el catálogo</a></div>' +
+    '<div class="mini-info"><span>🚚 Hacemos envíos fuera de Lincoln</span><span>🔄 Cambios dentro de los 7 días</span></div>' +
+    '<h4>Detalles</h4><ul class="detalles">' + detalles + '</ul></div></div>';
+  var combina = (p.combina || []).map(porCodigo).filter(function (x) { return x && x.hayStock && x.codigo !== p.codigo; });
+  if (combina.length) html += '<section class="relac"><h2>Completá el look</h2><div class="grid">' + combina.map(tarjeta).join('') + '</div></section>';
+  var usados = combina.map(function (x) { return x.codigo; });
+  var parecidas = D.productos.filter(function (x) { return x.hayStock && x.codigo !== p.codigo && x.categoria === p.categoria && usados.indexOf(x.codigo) < 0; })
+    .sort(function (a, b) { return (b.etiqueta ? 1 : 0) - (a.etiqueta ? 1 : 0) || a.nombre.localeCompare(b.nombre); }).slice(0, 4);
+  if (parecidas.length) html += '<section class="relac"><h2>También te puede gustar</h2><div class="grid">' + parecidas.map(tarjeta).join('') + '</div></section>';
+  if (wa) html += '<div class="pegado"><a class="btn wa ancho" href="' + esc(wa) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>';
+  cont.innerHTML = html;
+  if (wa) { $('waFlot').href = wa; $('waFlot').classList.add('oculto'); document.body.style.paddingBottom = '70px'; }
+  window.scrollTo(0, 0);
 }
 
 function chip(id) { var b = document.querySelector('#' + id + ' .chip.on'); return b ? b.getAttribute('data-v') : ''; }
@@ -345,7 +447,7 @@ function marcar(id, valor) {
   Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' .chip'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === valor); });
 }
 function filtrar() {
-  var q = norm($('fBuscar').value), cat = chip('fCat'), talle = chip('fTalle'), color = $('fColor').value, total = 0;
+  var q = norm($('fBuscar').value), cat = chip('fCat'), talle = chip('fTalle'), color = chip('fColor'), total = 0;
   Array.prototype.forEach.call(document.querySelectorAll('section.cat'), function (sec) {
     var vis = 0, okCat = !cat || sec.getAttribute('data-cat') === cat;
     Array.prototype.forEach.call(sec.querySelectorAll('.prod'), function (p) {
@@ -372,14 +474,15 @@ function ordenar() {
     items.forEach(function (i) { g.appendChild(i); });
   });
 }
-function limpiar() { $('fBuscar').value = ''; $('fColor').value = ''; marcar('fCat', ''); marcar('fTalle', ''); filtrar(); }
+function limpiar() { $('fBuscar').value = ''; marcar('fColor', ''); marcar('fCat', ''); marcar('fTalle', ''); filtrar(); }
 
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.chips .chip');
-  if (b) { marcar(b.parentNode.id, b.getAttribute('data-v')); filtrar(); }
+  if (b) { marcar(b.parentNode.id, b.getAttribute('data-v')); filtrar(); return; }
+  var t = e.target.closest('.cat-t');
+  if (t) { marcar('fCat', t.getAttribute('data-cat')); filtrar(); $('prendas').querySelector('.titulo').scrollIntoView({ behavior: 'smooth' }); }
 });
 $('fBuscar').addEventListener('input', filtrar);
-$('fColor').addEventListener('change', filtrar);
 $('fOrden').addEventListener('change', ordenar);
 $('fLimpiar').addEventListener('click', limpiar);
 $('fVerTodo').addEventListener('click', limpiar);
