@@ -425,7 +425,8 @@ function mostrarPrenda(p, v) {
     if (x.disp === 'no') return x.sku === v.sku ? '<span class="var no">' + txt + '</span>' : '';
     return '<a class="var' + (x.sku === v.sku ? ' actual' : '') + '" href="?sku=' + encodeURIComponent(x.sku) + '">' + txt + (x.disp === 'pocas' ? ' · últimas' : '') + '</a>';
   }).join('');
-  var wa = linkWa('¡Hola! Vi en el catálogo la prenda "' + p.nombre + '" (talle ' + v.talle + ', color ' + v.color + ', cód. ' + v.sku + ') y quería consultar.');
+  var detalle = [unico(v.talle) ? '' : 'talle ' + v.talle, unico(v.color) ? '' : 'color ' + v.color].filter(String).join(', ');
+  var wa = linkWa('¡Hola! Vi esta prenda en el catálogo y quería consultar:\n' + p.nombre + (detalle ? ' (' + detalle + ')' : '') + '\nCód. ' + v.sku + '\nVer foto: ' + location.origin + location.pathname + '?sku=' + encodeURIComponent(v.sku));
   var ig = D.instagram ? 'https://instagram.com/' + encodeURIComponent(D.instagram) : '';
   var tabla = tablaPara(p.categoria);
   var detalles = (p.tela ? '<li><b>Tela:</b> ' + esc(p.tela) + '</li>' : '') + '<li><b>Código:</b> ' + esc(v.sku) + '</li>';
