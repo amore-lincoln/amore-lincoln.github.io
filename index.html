@@ -26,7 +26,7 @@
   .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
   .top img{height:42px;width:auto;display:block}
   .nav{display:flex;align-items:center;gap:18px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
-  .nav a{text-decoration:none;color:var(--soft)}
+  .nav a{text-decoration:none;color:var(--soft);white-space:nowrap}
   .nav a:hover{color:var(--ink)}
   .nav .pill{background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;letter-spacing:.06em;text-transform:none;font-size:14px}
   .nav .solo-pc{display:none}
@@ -178,6 +178,7 @@
     .ficha{grid-template-columns:1.1fr 1fr;gap:44px;align-items:start;padding-top:10px}
     .ficha h1{font-size:44px}
   }
+  @media (max-width:899px){ #navIg{display:none!important} }
   .carro-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;color:var(--ink)}
   .carro-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
   .carro-btn .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px;letter-spacing:0}
