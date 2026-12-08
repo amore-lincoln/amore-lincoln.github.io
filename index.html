@@ -417,7 +417,7 @@ function mostrarPrenda(p, v) {
   var tag = v.disp === 'si' ? '<span class="tag si">Disponible</span>' : v.disp === 'pocas' ? '<span class="tag pocas">¡Últimas unidades!</span>' : '<span class="tag no">Sin stock en este talle y color</span>';
   var vars = p.variantes.slice().sort(function (a, b) { return rank(a.talle) - rank(b.talle) || a.color.localeCompare(b.color); }).map(function (x) {
     var txt = esc(x.talle) + (unico(x.color) ? '' : ' · ' + esc(x.color));
-    if (x.disp === 'no') return '<span class="var no">' + txt + '</span>';
+    if (x.disp === 'no') return x.sku === v.sku ? '<span class="var no">' + txt + '</span>' : '';
     return '<a class="var' + (x.sku === v.sku ? ' actual' : '') + '" href="?sku=' + encodeURIComponent(x.sku) + '">' + txt + (x.disp === 'pocas' ? ' · últimas' : '') + '</a>';
   }).join('');
   var wa = linkWa('¡Hola! Vi en el catálogo la prenda "' + p.nombre + '" (talle ' + v.talle + ', color ' + v.color + ', cód. ' + v.sku + ') y quería consultar.');
