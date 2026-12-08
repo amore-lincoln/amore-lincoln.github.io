@@ -53,6 +53,8 @@
   .fila select{flex:1;min-width:0}
   .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
+  .chips.envolver{flex-wrap:wrap;overflow:hidden}
+  .vermas{display:block;font-size:13px;margin-top:8px}
   .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 15px;font:14px var(--sans);cursor:pointer}
   .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .limpiar{font-size:13px;margin-top:8px;text-align:right}
@@ -221,8 +223,10 @@
       <input id="fBuscar" type="search" placeholder="Buscar prenda…" aria-label="Buscar prenda">
       <div>
         <div class="chips" id="fCat"></div>
-        <div class="chips" id="fTalle"></div>
-        <div class="chips" id="fColor"></div>
+        <div class="chips envolver" id="fTalle"></div>
+        <button class="link vermas oculto" id="fTalleMas" type="button"></button>
+        <div class="chips envolver" id="fColor"></div>
+        <button class="link vermas oculto" id="fColorMas" type="button"></button>
       </div>
       <div class="fila">
         <select id="fOrden" aria-label="Ordenar">
@@ -385,6 +389,7 @@ function mostrarCatalogo(aviso) {
     $('catsT').classList.remove('oculto');
   } else $('catsT').classList.add('oculto');
   $('filtros').classList.remove('oculto');
+  plegar('fTalle'); plegar('fColor');
 
   var html = aviso ? '<div class="paso" style="margin-top:20px;justify-content:center;text-align:center">' + esc(aviso) + '</div>' : '';
   cats.forEach(function (c) {
@@ -476,6 +481,24 @@ function activarGaleria() {
   });
 }
 function chip(id) { var b = document.querySelector('#' + id + ' .chip.on'); return b ? b.getAttribute('data-v') : ''; }
+function plegar(id) {
+  var box = $(id), mas = $(id + 'Mas'); if (!box || !mas) return;
+  box.style.maxHeight = '';
+  var cs = Array.prototype.slice.call(box.querySelectorAll('.chip'));
+  if (!cs.length || !cs[0].offsetHeight) { mas.classList.add('oculto'); return; }
+  var tops = [];
+  cs.forEach(function (c) { var t = Math.round(c.getBoundingClientRect().top); if (tops.indexOf(t) < 0) tops.push(t); });
+  tops.sort(function (a, b) { return a - b; });
+  if (tops.length <= 3) { mas.classList.add('oculto'); return; }
+  var limite = tops[2] + 2;
+  var escondidos = cs.filter(function (c) { return c.getBoundingClientRect().top > limite; });
+  var sel = box.querySelector('.chip.on');
+  var est = box.getAttribute('data-abierto');
+  var abierto = est === '1' || (est === null && sel && escondidos.indexOf(sel) >= 0);
+  if (!abierto) box.style.maxHeight = (tops[2] - box.getBoundingClientRect().top + cs[0].offsetHeight + 2) + 'px';
+  mas.textContent = abierto ? 'Ver menos' : 'Ver todos los ' + (id === 'fColor' ? 'colores' : 'talles') + ' (+' + escondidos.length + ')';
+  mas.classList.remove('oculto');
+}
 function marcar(id, valor) {
   Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' .chip'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === valor); });
 }
@@ -515,6 +538,13 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest('.cat-t');
   if (t) { marcar('fCat', t.getAttribute('data-cat')); filtrar(); $('prendas').querySelector('.titulo').scrollIntoView({ behavior: 'smooth' }); }
 });
+['fTalle', 'fColor'].forEach(function (id) {
+  $(id + 'Mas').addEventListener('click', function () {
+    var box = $(id); box.setAttribute('data-abierto', box.getAttribute('data-abierto') === '1' ? '0' : '1'); plegar(id);
+  });
+});
+var tPlegar;
+window.addEventListener('resize', function () { clearTimeout(tPlegar); tPlegar = setTimeout(function () { plegar('fTalle'); plegar('fColor'); }, 150); });
 $('fBuscar').addEventListener('input', filtrar);
 $('fOrden').addEventListener('change', ordenar);
 $('fLimpiar').addEventListener('click', limpiar);
