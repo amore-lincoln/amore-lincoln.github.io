@@ -98,6 +98,17 @@
   .miga a{color:var(--soft);text-decoration:none}
   .ficha{display:grid;grid-template-columns:1fr;gap:22px;padding-bottom:10px}
   .ficha .foto-box{border-radius:18px;overflow:hidden}
+  .galeria{min-width:0}
+  .galeria .marco{position:relative}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;background:var(--blush);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .slides::-webkit-scrollbar{display:none}
+  .slides img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;display:block}
+  .puntos{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+  .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(20,18,20,.15)}
+  .puntos i.on{background:#fff;width:18px;border-radius:4px}
+  .miniaturas{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+  .miniaturas img{width:64px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.55;border:2px solid transparent;flex:none}
+  .miniaturas img.on{opacity:1;border-color:var(--ink)}
   .ficha .cat-n{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
   .ficha h1{font:600 36px/1.1 var(--serif);margin:6px 0 8px}
   .sel{font-size:16px;color:var(--soft)} .sel b{color:var(--ink);font-weight:500}
@@ -415,7 +426,7 @@ function mostrarPrenda(p, v) {
   var detalles = (p.tela ? '<li><b>Tela:</b> ' + esc(p.tela) + '</li>' : '') + '<li><b>Código:</b> ' + esc(v.sku) + '</li>';
   var html =
     '<div class="miga"><a href="./">Catálogo</a> › <a href="./#prendas">' + esc(p.categoria) + '</a> › ' + esc(p.nombre) + '</div>' +
-    '<div class="ficha"><div class="foto-box">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '">' : '<div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div>') + '</div>' +
+    '<div class="ficha">' + galeria(p) +
     '<div><div class="cat-n">' + esc(p.categoria) + (p.etiqueta ? '<span class="et-tag">' + esc(p.etiqueta) + '</span>' : '') + '</div><h1>' + esc(p.nombre) + '</h1><div class="sel">' + sel + '</div>' +
     (p.descripcion ? '<p class="desc">' + esc(p.descripcion) + '</p>' : '') +
     '<div class="precios"><div class="lista">' + esc(p.lista) + '<small>con tarjeta de débito o crédito</small></div>' +
@@ -437,10 +448,33 @@ function mostrarPrenda(p, v) {
   if (parecidas.length) html += '<section class="relac"><h2>También te puede gustar</h2><div class="grid">' + parecidas.map(tarjeta).join('') + '</div></section>';
   if (wa) html += '<div class="pegado"><a class="btn wa ancho" href="' + esc(wa) + '" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>';
   cont.innerHTML = html;
+  activarGaleria();
   if (wa) { $('waFlot').href = wa; $('waFlot').classList.add('oculto'); document.body.style.paddingBottom = '70px'; }
   window.scrollTo(0, 0);
 }
 
+function galeria(p) {
+  var fotos = (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+  if (!fotos.length) return '<div class="foto-box"><div class="sinfoto">' + esc(D.negocio || 'Amore') + '</div></div>';
+  if (fotos.length === 1) return '<div class="foto-box"><img src="' + esc(fotos[0]) + '" alt="' + esc(p.nombre) + '"></div>';
+  return '<div class="galeria"><div class="marco"><div class="slides" id="slides">' +
+    fotos.map(function (f, i) { return '<img src="' + esc(f) + '" alt="' + esc(p.nombre) + ' · foto ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('') +
+    '</div><div class="puntos" id="puntos">' + fotos.map(function (f, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>' +
+    '<div class="miniaturas" id="minis">' + fotos.map(function (f, i) { return '<img src="' + esc(f.replace(/=w\d+$/, '=w200')) + '" data-i="' + i + '" alt=""' + (i ? '' : ' class="on"') + '>'; }).join('') + '</div></div>';
+}
+function activarGaleria() {
+  var s = $('slides'); if (!s) return;
+  var marcar = function () {
+    var i = Math.round(s.scrollLeft / s.clientWidth);
+    Array.prototype.forEach.call(document.querySelectorAll('#puntos i'), function (e, k) { e.classList.toggle('on', k === i); });
+    Array.prototype.forEach.call(document.querySelectorAll('#minis img'), function (e, k) { e.classList.toggle('on', k === i); });
+  };
+  s.addEventListener('scroll', function () { clearTimeout(s._t); s._t = setTimeout(marcar, 60); });
+  $('minis').addEventListener('click', function (e) {
+    var im = e.target.closest('img'); if (!im) return;
+    s.scrollTo({ left: Number(im.getAttribute('data-i')) * s.clientWidth, behavior: 'smooth' });
+  });
+}
 function chip(id) { var b = document.querySelector('#' + id + ' .chip.on'); return b ? b.getAttribute('data-v') : ''; }
 function marcar(id, valor) {
   Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' .chip'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === valor); });
